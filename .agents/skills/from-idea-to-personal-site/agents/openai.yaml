@@ -1,0 +1,4 @@
+interface:
+  display_name: "From Idea To Personal Site"
+  short_description: "Idea to validated personal site"
+  default_prompt: "Use $from-idea-to-personal-site to turn my idea into a validated personal site and prepare publishing."

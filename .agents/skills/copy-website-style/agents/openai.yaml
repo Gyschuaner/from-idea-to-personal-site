@@ -1,0 +1,4 @@
+interface:
+  display_name: "Copy Website Style"
+  short_description: "Recreate website style as static files"
+  default_prompt: "Recreate this website style as a static personal site."

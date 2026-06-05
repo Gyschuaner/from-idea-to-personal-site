@@ -1,0 +1,4 @@
+interface:
+  display_name: "Publish Static Site"
+  short_description: "Deploy static sites to common hosts"
+  default_prompt: "Publish this static site."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Add Blog Posts"
+  short_description: "Add or import posts into an existing static blog"
+  default_prompt: "Use $add-blog-posts to add these Markdown or existing blog posts into this static site while preserving its current article style and indexes."

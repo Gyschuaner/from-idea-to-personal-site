@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build Personal Site"
+  short_description: "Orchestrate personal site workflow"
+  default_prompt: "Build a personal website or blog end to end."

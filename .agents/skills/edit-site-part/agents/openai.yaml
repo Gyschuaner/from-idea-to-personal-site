@@ -1,0 +1,4 @@
+interface:
+  display_name: "Edit Site Part"
+  short_description: "Make focused edits to one page section or component"
+  default_prompt: "Use $edit-site-part to make a focused change to one section, component, style detail, or small interaction in this static site."

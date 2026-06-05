@@ -1,0 +1,4 @@
+interface:
+  display_name: "Personalize Site"
+  short_description: "Replace placeholders with user identity and content"
+  default_prompt: "Use $personalize-site to replace this generated static site placeholder content with my personal profile, links, projects, and page copy."

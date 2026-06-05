@@ -1,0 +1,4 @@
+interface:
+  display_name: "Find Style References"
+  short_description: "Find real design references"
+  default_prompt: "Use $find-style-references to find real website references for this personal-site style."

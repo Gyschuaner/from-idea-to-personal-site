@@ -1,0 +1,4 @@
+interface:
+  display_name: "Search Blog Theme"
+  short_description: "Find personal site theme directions"
+  default_prompt: "Find a personal blog theme direction."

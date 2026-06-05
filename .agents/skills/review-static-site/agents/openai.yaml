@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review Static Site"
+  short_description: "Validate static personal sites before publishing"
+  default_prompt: "Use $review-static-site to validate this generated static site for broken links, page coverage, browser issues, encoding problems, and leftover placeholders."

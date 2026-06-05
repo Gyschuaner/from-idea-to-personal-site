@@ -1,0 +1,4 @@
+interface:
+  display_name: "Make Personal Site"
+  short_description: "Create zero-dependency personal sites"
+  default_prompt: "Create a plain static personal website."
