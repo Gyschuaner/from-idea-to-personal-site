@@ -1,12 +1,22 @@
-# 个人博客妙妙工坊
+# Idea2Site
 
-![version](https://img.shields.io/badge/version-v1.0.0-brightgreen)
-![license](https://img.shields.io/badge/license-Apache--2.0-blue)
-![Skills](https://img.shields.io/badge/skills-11-blue)
-![Static first](https://img.shields.io/badge/static--first-HTML%2FCSS%2FJS-2ea44f)
-![Deploy targets](https://img.shields.io/badge/deploy-GitHub%20Pages%20%7C%20Cloudflare%20Pages-6f42c1)
+<p align="center">
+  <img src="assets/readme/hakimi-workshop.png" alt="哈基米建站工坊图标" width="420">
+</p>
 
-![哈基米建站工坊图标](assets/readme/hakimi-workshop.png)
+<h2 align="center">Idea2Site —— 个人博客妙妙工坊</h2>
+
+<p align="center">
+  <strong>中文</strong> | <a href="README.en.md">English</a>
+</p>
+
+<p align="center">
+  <img alt="version" src="https://img.shields.io/badge/version-v1.0.0-brightgreen">
+  <img alt="license" src="https://img.shields.io/badge/license-Apache--2.0-blue">
+  <img alt="skills" src="https://img.shields.io/badge/skills-11-blue">
+  <img alt="static first" src="https://img.shields.io/badge/static--first-HTML%2FCSS%2FJS-2ea44f">
+  <img alt="deploy targets" src="https://img.shields.io/badge/deploy-GitHub%20Pages%20%7C%20Cloudflare%20Pages-6f42c1">
+</p>
 
 > 把一个想法、一份笔记、一个参考网站，变成属于自己的个人博客。
 

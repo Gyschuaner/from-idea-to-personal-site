@@ -1,12 +1,22 @@
-# Personal Blog Workshop
+# Idea2Site
 
-![version](https://img.shields.io/badge/version-v1.0.0-brightgreen)
-![license](https://img.shields.io/badge/license-Apache--2.0-blue)
-![Skills](https://img.shields.io/badge/skills-11-blue)
-![Static first](https://img.shields.io/badge/static--first-HTML%2FCSS%2FJS-2ea44f)
-![Deploy targets](https://img.shields.io/badge/deploy-GitHub%20Pages%20%7C%20Cloudflare%20Pages-6f42c1)
+<p align="center">
+  <img src="assets/readme/hakimi-workshop.png" alt="Hakimi website workshop mascot" width="420">
+</p>
 
-![Hakimi website workshop mascot](assets/readme/hakimi-workshop.png)
+<h2 align="center">Idea2Site —— Personal Blog Workshop</h2>
+
+<p align="center">
+  <a href="README.md">中文</a> | <strong>English</strong>
+</p>
+
+<p align="center">
+  <img alt="version" src="https://img.shields.io/badge/version-v1.0.0-brightgreen">
+  <img alt="license" src="https://img.shields.io/badge/license-Apache--2.0-blue">
+  <img alt="skills" src="https://img.shields.io/badge/skills-11-blue">
+  <img alt="static first" src="https://img.shields.io/badge/static--first-HTML%2FCSS%2FJS-2ea44f">
+  <img alt="deploy targets" src="https://img.shields.io/badge/deploy-GitHub%20Pages%20%7C%20Cloudflare%20Pages-6f42c1">
+</p>
 
 > Turn an idea, a note, or a reference website into a personal blog that feels like yours.
 
