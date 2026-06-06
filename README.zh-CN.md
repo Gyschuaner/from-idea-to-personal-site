@@ -1,143 +1,117 @@
-# Personal Site Skill Suite
+# 个人博客妙妙工坊
 
+![version](https://img.shields.io/badge/version-v1.0.0-brightgreen)
+![license](https://img.shields.io/badge/license-Apache--2.0-blue)
 ![Skills](https://img.shields.io/badge/skills-11-blue)
 ![Static first](https://img.shields.io/badge/static--first-HTML%2FCSS%2FJS-2ea44f)
-![Validation gated](https://img.shields.io/badge/review-gated-brightgreen)
-![Deploy targets](https://img.shields.io/badge/deploy-GitHub%20Pages%20%7C%20Cloudflare%20Pages%20%7C%20Netlify%20%7C%20Vercel-6f42c1)
+![Deploy targets](https://img.shields.io/badge/deploy-GitHub%20Pages%20%7C%20Cloudflare%20Pages-6f42c1)
 
-![从想法到个人网站的流程图](assets/readme/hero-workflow.png)
+![哈基米建站工坊图标](assets/readme/hakimi-workshop.png)
 
-这是一套面向个人网站和个人博客的 Agent Skills：从一个想法、一个参考网站、一套模板，或者一批 Markdown/Obsidian/Word 文章出发，生成可验证的纯静态个人站，并可进一步准备或发布到 GitHub Pages、Cloudflare Pages、Netlify、Vercel。
+> 把一个想法、一份笔记、一个参考网站，变成属于自己的个人博客。
 
-默认目标很朴素：HTML、CSS、JavaScript。它应该能直接双击打开，也能用本地 HTTP 预览，还能作为静态文件部署。适合个人博客、作品集、研究主页、数字花园、笔记站、链接页，以及参考网站风格复刻。
+你是不是经常想做一个个人网站，存放你的作品、记录你的生活、留存你的思考，或者只是给找工作多一个能展示自己的地方？但是一看到复杂的框架 VuePress、React、Next.js、Astro，一想到要一系列繁琐的部署步骤等等等等就望而却步？维护个人网站又非常麻烦，想法只是在脑海中又迟迟难以落地？
 
-English README: [README.md](README.md)
+当你有了 Codex / Claude Code 等各种 AI Agent 后，你曾经也说过：“帮我做一个个人博客，要漂亮一点的”，“这个博客的风格看起来不错，你做一个一模一样的吧。”但是无一例外，都是蓝紫配色、框里套框。复刻参考站时，也常常只学到了表面，气质差得很远。
 
-## 为什么做这个
+你说：“我只是想找个地方能放我的作品集，能放我的文章，有这么难吗？”
 
-很多个人站生成流程一上来就让用户选框架。我们这套 skill 的出发点不是框架，而是用户真正想做什么：
+这个 skill 就是从这个问题出发的。它的初衷很简单：降低个人建站的门槛，让 Agent 不只是生成一个看起来像模板的页面，而是真的能帮你做出、改好、检查并发布一个属于你的个人网站。
 
-- “我想要一个有特点的个人博客。”
-- “照着这个网站的风格做，但内容换成我的。”
-- “把这些 Obsidian 笔记或 Word 草稿变成博客文章。”
-- “帮我检查这个站能不能发布。”
-- “把这个静态站部署到 GitHub Pages 或 Cloudflare Pages。”
+## 这个 Skill 是什么？
 
-所以这套 skill 把完整流程拆成一组小阶段。每个阶段都有输入、输出、边界和验收 gate。gate 不通过，就回到最小负责的 skill 去修，而不是整站重做。
+个人博客妙妙工坊是一套给 Codex / Claude Code / AI Agent 用的静态个人网站 skills。你可以把它当成一个会做小站的搭子：你给它一个大概方向、一个喜欢的网站、一堆 Markdown / Word 草稿，或者只是说“我想做个博客”，它会帮你选风格、搭页面、整理文章，最后再检查路径、乱码、隐私泄漏和发布风险。
 
-## 流程总览
+对 Agent 来说，纯静态站点更容易读懂和修改：页面在哪里、样式在哪里、资源在哪里，都清清楚楚。它不需要先解决依赖安装、构建失败、主题配置、路由抽象这些问题，可以把注意力放在真正重要的事情上：这个站是不是像你、文章有没有放好、链接能不能打开、发布前有没有风险。
 
-```mermaid
-flowchart LR
-    idea["想法 / 参考 / 草稿"]
-    theme["寻找主题"]
-    refs["寻找风格参考"]
-    build["生成或复刻静态站"]
-    personalize["替换个人内容"]
-    posts["添加文章"]
-    review{"验收 gate"}
-    publish["发布或准备部署"]
-    handoff["交付"]
+你可以对他说：“我想做一个个人博客，但是我还没有什么想法。”它会调用 `search-blog-theme` skill 给你推荐一些合适的网站。
 
-    idea --> theme --> refs --> build --> personalize --> posts --> review
-    build --> review
-    personalize --> review
-    posts --> review
-    review -- 通过 --> publish --> handoff
-    review -- 修复 --> build
+你也可以对他说：“我喜欢自然、安静的氛围，有一种点进去就能放空心情、无忧无虑的感觉。”它会调用 `find-style-references` skill，来帮你找一些相同主题风格的个人博客，然后问你更喜欢哪一个。
+
+“我想修改这一块，加一点动效，比如火焰轻微摇曳的样子。”然后你截了一张图给他，告诉他具体要改哪里，它会调用 `edit-site-part` skill，帮助你修改局部的细节。
+
+“改完了，我觉得不错，发布吧。”它会调用 `publish-static-site` skill，告诉你发布静态网站的基本流程，手把手教你如何发布，让全世界人都能欣赏到你的杰作。
+
+总而言之，这就是一款能让你的 Agent 变成一位 Blog Master 的 skill。无论你是不是还没有什么想法，或者是有一点想法但是受限于技术无法落地，或者是已经有了个人博客但是还想继续维护，这款 skill 都很适合你。
+
+English README: [README.en.md](README.en.md)
+
+## 它能做什么
+
+- 从一句想法开始，做出一个可用的个人网站。
+- 根据参考网站、截图或模板复刻视觉风格。
+- 生成零依赖静态站点，默认用 HTML / CSS / JavaScript。
+- 替换个人简介、项目、链接、联系方式和站点元信息。
+- 把 Markdown、Obsidian 笔记、Word 草稿或旧 HTML 文章整理成博客文章。
+- 补齐首页、文章列表页、文章详情页、关于页、项目页等常见结构。
+- 检查路径、乱码、断链、隐私泄漏、发布目录和移动端显示问题。
+- 准备发布到 GitHub Pages 或 Cloudflare Pages。
+
+## Best Practice
+
+**推荐使用 Codex 以获得最完整的流程体验，因为它可以配合 Browser 和 Computer Use。**
+
+把你的目标、素材和偏好直接丢给 Codex 或 Claude Code。例如：
+
+```text
+@浏览器/from-idea-to-personal-site 帮我做一个个人博客。
+
+我希望风格偏安静、技术感、适合写研究笔记。
+素材在 notes/ 目录里，里面有几篇 Markdown。
+先生成本地可打开的静态网站，最后帮我检查能不能发布到 Cloudflare Pages。
 ```
 
-## 参考过的热门 Skill 项目
+也可以更具体一点：
 
-这份 README 和整个 skill suite 的结构，参考了几个目前比较活跃的公开项目：
+```text
+@浏览器/copy-website-style 参考 https://example.com 的风格，
+但内容全部换成我的个人主页占位信息。
+输出为纯静态 HTML/CSS/JS，并保证可以直接打开 index.html。
+```
 
-- [openai/skills](https://github.com/openai/skills)：强调标准、安装方式、目录式分发，README 很克制。
-- [anthropics/skills](https://github.com/anthropics/skills)：每个 skill 独立成文件夹，用 `SKILL.md` frontmatter 和正文说明触发条件与执行方式。
-- [togethercomputer/skills](https://github.com/togethercomputer/skills)：`SKILL.md` 保持精简，把细节拆到 `references/`、`scripts/`、`agents/openai.yaml`，更像产品级 skill 包。
-- [claude-office-skills/skills](https://github.com/claude-office-skills/skills)：适合普通用户阅读，有清晰分类、直接使用方式和任务导向说明。
-- [Gentleman-Programming/Gentleman-Skills](https://github.com/Gentleman-Programming/Gentleman-Skills)：skill inventory、触发场景、安装路径和社区贡献流程写得清楚。
-- [kid-sid/codex-spellbook](https://github.com/kid-sid/codex-spellbook)：强调验证脚本、安装检查和工程化工具箱。
-- [reachmeshailesh-boop/codex-skill-pack](https://github.com/reachmeshailesh-boop/codex-skill-pack)：README 精简，包含安装方式和示例 prompt。
-- [Agent Skills specification](https://agentskills.io/)：提供通用的 `SKILL.md` 文件夹格式、渐进式加载、可选 scripts/references/assets，以及跨客户端复用思路。
+如果已经有站点，只想改一小块：
 
-我们吸收了这些做法：
+```text
+@浏览器/edit-site-part [截图]修改这个地方，不要太多效果。
+我想让它更像一个技术博客首页，不要营销 landing page 的感觉。
+```
 
-- 根目录 README 先讲清楚项目价值和 skill 地图。
-- `SKILL.md` 尽量精简，细节放到 `references/` 或脚本里。
-- 每个 skill 都有 `agents/openai.yaml`，方便 UI 展示。
-- 明确列出 skill inventory，让用户知道该用哪个。
-- 用验证脚本和 fixtures 保证后续修改不会把核心规则弄坏。
-- 把发布、隐私残留、路径兼容、源码可读性做成硬验收。
+完成了想发布网站：
 
-我们刻意不同的地方：
+```text
+@电脑/publish-static-site 帮我发布这个网站到 Cloudflare Pages。
+```
 
-- 这不是通用 skill 市场，而是一套窄而完整的个人网站工作流。
-- `review-static-site` 是硬 gate，不是最后可有可无的润色。
-- 默认先做零依赖静态站，而不是先引入框架。
-- 不只检查本地 HTTP，也要求尽量支持直接打开 `index.html`。
-
-## Skill 地图
+## Skill Details
 
 | Skill | 什么时候用 | 主要输出 |
 |---|---|---|
-| `from-idea-to-personal-site` | 用户想从想法、参考、材料一路做到可验证网站，甚至发布 | 完整 pipeline 路由和最终交付 |
-| `search-blog-theme` | 需要寻找视觉方向、主题、风格参考或模板候选 | 3-5 个已验证方向和推荐方案 |
-| `find-style-references` | 已经有大致方向，但建站前还需要真实网站/模板参考 | 4-8 个参考、浏览器观察和可实现设计 brief |
-| `make-personal-site` | 想做原创的零依赖静态个人站 | HTML/CSS/JS 页面、资源和 `EDITING.md` |
-| `copy-website-style` | 给了 URL、截图、模板或设计稿，希望复刻风格 | 静态风格复刻站，个人内容替换为占位或用户内容 |
-| `personalize-site` | 生成站点还需要替换用户身份、简介、链接、项目、metadata | 属于用户自己的内容，并清理原站/demo 残留 |
-| `add-blog-posts` | 要导入 Markdown、Obsidian、Word、旧 HTML、图片、数学公式、链接等文章内容 | 新增或更新文章页、索引、资源和编辑说明 |
-| `edit-site-part` | 只想细改一个区域、组件、样式、文案或交互 | 小范围修改，并回到同一区域验证 |
-| `review-static-site` | 交付或发布前要检查静态站质量 | 静态审计、浏览器检查、pass/fail 结果或修复 |
-| `publish-static-site` | 要发布到 GitHub Pages、Cloudflare Pages、Netlify、Vercel | 部署设置、配置文件、手动步骤或线上 URL |
-| `build-personal-site` | agent 内部需要判断下一步该用哪个子 skill | 路由决策和修复循环协调 |
+| `from-idea-to-personal-site` | 想从想法、参考、素材一路做到可验证站点，甚至准备发布 | 完整流程路由和最终交付 |
+| `search-blog-theme` | 还没确定视觉方向，需要主题、风格或模板候选 | 3-5 个主题方向和推荐方案 |
+| `find-style-references` | 已经有大致方向，但建站前还需要真实网站或模板参考 | 参考网站、浏览观察和可实现的设计 brief |
+| `make-personal-site` | 想做一个原创的零依赖静态个人站 | HTML / CSS / JS 页面、资源和 `EDITING.md` |
+| `copy-website-style` | 给了 URL、截图、模板或设计，希望复刻风格 | 静态风格复刻站，内容替换为用户信息或占位内容 |
+| `personalize-site` | 生成站点还需要替换身份、简介、链接、项目或 metadata | 属于用户自己的内容，并清理原站/demo 残留 |
+| `add-blog-posts` | 要导入 Markdown、Obsidian、Word、旧 HTML、图片、公式或链接 | 新增或更新文章页、索引、资源和编辑说明 |
+| `edit-site-part` | 只想改一个区域、组件、样式、文案或轻量交互 | 小范围修改，并回到同一区域验证 |
+| `review-static-site` | 交付或发布前要检查静态站质量 | 静态审计、浏览器检查、pass/fail 结果或修复建议 |
+| `publish-static-site` | 想发布到 GitHub Pages 或 Cloudflare Pages | 部署设置、配置文件、手动步骤或线上 URL |
+| `build-personal-site` | Agent 内部需要判断下一步该用哪个子 skill | 路由决策和修复循环协调 |
 
-## Skill 拓扑
+## 常见流程
 
-```mermaid
-flowchart TD
-    entry["from-idea-to-personal-site"]
-    router["build-personal-site"]
-    search["search-blog-theme"]
-    refs["find-style-references"]
-    make["make-personal-site"]
-    copy["copy-website-style"]
-    personalize["personalize-site"]
-    posts["add-blog-posts"]
-    edit["edit-site-part"]
-    review{"review-static-site"}
-    publish["publish-static-site"]
-
-    entry --> router
-    router --> search
-    router --> refs
-    router --> make
-    router --> copy
-    router --> personalize
-    router --> posts
-    router --> edit
-    search --> refs
-    refs --> make
-    make --> review
-    copy --> review
-    personalize --> review
-    posts --> review
-    edit --> review
-    review --> publish
-```
-
-## 常见 Pipeline
-
-从想法到本地网站：
+从想法到本地站点：
 
 ```text
 from-idea-to-personal-site
-  -> search-blog-theme，如果方向不清楚
+  -> search-blog-theme，如果方向还不清楚
   -> find-style-references
   -> make-personal-site
-  -> personalize-site，如果用户给了个人材料
+  -> personalize-site，如果提供了个人材料
   -> review-static-site
 ```
+
+适合你只有一个模糊想法的时候。比如“我想做一个安静一点的技术博客”“我想有个地方放作品和文章”。Agent 会先帮你找方向和参考，再生成一个本地可打开的静态站点；如果你提供了个人简介、项目或文章，它也会顺手替换进去，最后做一次基础检查。
 
 从参考网站到个人站：
 
@@ -145,33 +119,29 @@ from-idea-to-personal-site
 from-idea-to-personal-site
   -> copy-website-style
   -> personalize-site
-  -> add-blog-posts，如果用户给了文章
+  -> add-blog-posts，如果提供了文章
   -> review-static-site
 ```
 
-从已选风格到原创站：
+适合你已经看到一个喜欢的网站、截图或模板，想做一个“气质相近，但内容属于我”的版本。Agent 会先分析参考风格，再用纯静态方式重新实现，而不是直接照搬原站代码；随后把身份信息、项目、文章等内容替换成你的，最后检查页面、路径和发布风险。
 
-```text
-find-style-references
-  -> make-personal-site
-  -> review-static-site
-```
-
-已有网站，新增文章：
+已有站点，新增文章：
 
 ```text
 add-blog-posts
   -> review-static-site
 ```
 
-发布前流程：
+适合你已经有一个静态博客，只是想继续更新内容。你可以给它 Markdown、Obsidian 笔记、Word 草稿或旧 HTML 文章，Agent 会尽量沿用当前站点的文章样式、索引结构和资源路径，把新文章自然地接进去，然后检查有没有断链、乱码或格式问题。
+
+发布前：
 
 ```text
 review-static-site
   -> publish-static-site
 ```
 
-![生成后的个人网站 mockup](assets/readme/site-preview-mockup.png)
+适合站点已经基本满意，准备发到 GitHub Pages 或 Cloudflare Pages 之前。Agent 会先检查发布目录、入口文件、站内路径、隐私残留和明显显示问题；确认风险后，再帮你整理对应平台的发布步骤或配置。
 
 ## 目录结构
 
@@ -200,117 +170,37 @@ tests/
     privacy-leak-site/
 ```
 
-生成出来的示例站点默认不要放进公开仓库，除非已经明确做过隐私审查。临时探索目录不是 skill API 的一部分。
+## 如何安装
 
-## 安装
+对 Codex / Claude Code 说：“帮我安装一下 GitHub 上的 from-idea-to-personal-site skill。”
 
-如果是项目内使用 Codex，可以把 skills 放在：
+如果要装在当前项目下，就说：“在这个项目下帮我安装。”
 
-```text
-<your-project>/.agents/skills/
-```
+## 质量检查
 
-如果希望用户级全局使用，可以把这些 skill 文件夹复制到你的 agent 客户端使用的 skills 目录。Codex 风格的目录通常是：
+主要检查项：
 
-```text
-~/.codex/skills/
-```
+- 方向检查：主题或参考是否具体到可以开始实现。
+- 结构检查：需要的页面类型是否存在；博客类站点是否有列表页和文章详情页。
+- 内容检查：用户提供的身份信息是否放在正确位置；原站身份和 demo 残留是否清理掉。
+- 路径检查：站内路径默认使用页面相对路径，包括嵌套页面和 JS 动态生成链接。
+- 浏览器检查：优先使用当前可调用的交互式浏览器工具；没有浏览器工具时，不能假装已经做过浏览器验证。
+- 隐私检查：发布目录里不能有 `.env`、凭据、私钥、token、本机绝对路径或临时文件。
+- 发布检查：部署根目录明确，包含 `index.html`，并且已经通过 review 或明确接受风险。
 
-或者：
-
-```text
-~/.agents/skills/
-```
-
-不同客户端的位置可能不一样。这套 skill 遵循通用 `SKILL.md` 文件夹格式，可以迁移到兼容 Agent Skills 的客户端。
-
-## 示例 Prompt
-
-```text
-Use $from-idea-to-personal-site to turn my idea into a validated personal blog and prepare publishing.
-```
-
-```text
-Use $search-blog-theme. I want a distinctive personal website template with a strong visual identity.
-```
-
-```text
-Use $find-style-references to find real website references for a natural technical personal blog.
-```
-
-```text
-Use $copy-website-style to recreate the style of https://example.com, but replace all personal identity content with editable placeholders.
-```
-
-```text
-Use $add-blog-posts to import these Obsidian Markdown notes into the current static blog.
-```
-
-```text
-Use $review-static-site to check whether site/ is ready for Cloudflare Pages.
-```
-
-## 质量 Gate
-
-这套 skill 把验证当成产品的一部分，而不是最后的可选检查。
-
-![静态站验收 gate 示意图](assets/readme/validation-gates.png)
-
-主要 gate：
-
-- 方向 gate：主题或参考足够具体，可以开始实现。
-- 参考 gate：基于审美词的原创站，在建站前已经从多个搜索角度找参考，并尽可能检查至少 3 个强参考。
-- 结构 gate：需要的页面类型存在；博客类站点必须有列表页和文章详情页。
-- 内容 gate：用户提供的身份信息出现在正确位置；原站身份和 demo 残留被清掉。
-- 路径 gate：站内路径默认使用页面相对路径，包括嵌套页面和 JS 动态生成链接。
-- 编码 gate：源码是 UTF-8 可读的，不依赖浏览器自动修复乱码。
-- 浏览器 gate：优先使用当前轮可调用工具列表里实际暴露的交互式浏览器工具。在 Codex 里，这可能是被路由进当前轮的 Browser/in-app browser 插件。没有可调用浏览器工具时，agent 不能假装已经做过浏览器验证；应该请用户启用/点名该工具，或者用 Playwright/截图/静态检查兜底并说明限制。
-- 隐私 gate：发布目录里没有 `.env`、凭据、私钥、token、本机绝对路径或临时文件。
-- 发布 gate：部署根目录明确，包含 `index.html`，并已通过 review 或明确接受风险。
-
-## 验证
-
-验证 skill suite 本身：
-
-```text
-python scripts/validate_skill_suite.py --strict
-```
-
-验证静态站检查脚本的正向样例：
-
-```text
-python .agents/skills/review-static-site/scripts/static_site_check.py tests/fixtures/valid-static-site
-```
-
-反向 fixtures：
-
-```text
-python .agents/skills/review-static-site/scripts/static_site_check.py tests/fixtures/root-absolute-broken-site
-python .agents/skills/review-static-site/scripts/static_site_check.py tests/fixtures/privacy-leak-site
-```
-
-这两个反向样例应该失败。它们用来保证根路径错误和隐私泄露问题一直能被检查出来。
-
-## 发布理念
-
-发布被刻意放在 gate 后面：
+## 发布原则
 
 - 除非用户明确接受风险，否则发布前必须经过 `review-static-site`。
 - 不用部署去掩盖本地路径问题。
 - 未经用户明确授权，不 push、不建仓库、不建项目、不上传文件、不绑定域名、不改 DNS。
 - 当前版本优先简单静态托管。
-- 如果用户没有偏好，纯静态个人站优先考虑 Cloudflare Pages 或 GitHub Pages。
+- 如果用户没有平台偏好，纯静态个人站优先考虑 Cloudflare Pages 或 GitHub Pages。
 
-## 设计原则
+## 推荐联合使用
 
-- 从用户目标出发，而不是从框架出发。
-- 默认输出纯静态网站。
-- 个人网站首屏应该有用，不要做成营销 landing page。
-- 复刻参考站时，默认替换原站个人身份内容。
-- 用户没提供个人事实时，用可编辑占位，不编造。
-- 每个 skill 足够窄，方便测试和修复。
-- 能确定性检查的部分尽量写成脚本。
+- [Ilm-Alan/frontend-design](https://github.com/Ilm-Alan/frontend-design)
+- [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/.claude/skills/ui-ux-pro-max/SKILL.md)
 
 ## License
 
-公开分发前建议补一个明确的 License。
+Apache-2.0
